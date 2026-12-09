@@ -18,7 +18,8 @@ The package is prepared locally. Do not submit this checklist as one of the thre
 - [x] Add the new project URL and publishable key as GitHub Actions repository variables; never use a Supabase secret/service-role key in the browser.
 - [x] Enable GitHub Pages from Actions and verify the Pages workflow completed successfully. The static site is live at `https://vistula-team-project-72995.github.io/campuspulse-a07/`; the app remains unverified until the Supabase schema is applied.
 - [ ] Connect the CampusPulse repository to Render and review `render.yaml` before creating resources.
-- [ ] Approve the paid persistent Render PostgreSQL plan, set two unique demo passwords and the exact CORS origin in Render's environment settings.
+- [ ] Create the temporary free Render PostgreSQL database (it expires after 30 days), set two unique demo passwords and the exact CORS origin in Render's environment settings.
+- [ ] Before the free database expires, export or migrate needed records and replace it with a paid persistent database if continued hosting is required.
 - [ ] Run `doc/deployment-smoke-tests.md` against both live services. Fill the README's live URL rows only after the checks pass.
 
 ## GitHub — each student

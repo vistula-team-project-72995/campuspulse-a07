@@ -43,7 +43,7 @@ databases:
     databaseName: campuspulse
     user: campuspulse_app
     region: frankfurt
-    plan: 0.1c-256mb
+    plan: free
     postgresMajorVersion: "17"
     ipAllowList: []
 

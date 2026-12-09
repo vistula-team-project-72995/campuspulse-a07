@@ -2,7 +2,7 @@
 
 ## Status
 
-Deployment configuration is prepared. No Supabase Cloud project, GitHub Pages site, Render service or Render database has been created or verified. The live URL rows in the package README must remain marked pending until someone deploys and tests them.
+The GitHub Pages static site is deployed and returns HTTP 200 at https://vistula-team-project-72995.github.io/campuspulse-a07/. Its Supabase schema and Auth setup are pending, so event and RSVP flows are not verified. No Render service or database has been created. Keep the Render URL pending until it is deployed and tested.
 
 This deployment is independent of TaskFlow. Create a new Supabase project and a new Render PostgreSQL database for CampusPulse. Do not link the Supabase CLI to the TaskFlow project.
 
@@ -56,7 +56,7 @@ The Pages workflow lives at .github/workflows/campuspulse-pages.yml and publishe
 
 The root render.yaml defines a Render web service and its own Render PostgreSQL database. The web service runs the Render profile, applies the checked-in Flyway migration at startup, and uses the database's private internal network connection. Its public database IP allow list is empty.
 
-The web service is set to the free compute plan and can sleep between visits. The database is set to Render's smallest paid persistent plan, 0.1c-256mb. Render currently lists this plan at about US$6 per month. A project owner must review current prices and approve that recurring charge before creating the Blueprint. Render's free Postgres expires after 30 days and is not the configured persistent option.
+The web service and its separate PostgreSQL database are set to Render's temporary free plans to meet the deadline without a recurring charge. Render's free Postgres expires after 30 days. Treat it as a short-lived demo database, export or migrate needed records before expiry, and replace it with a paid persistent database before continued use.
 
 In the Render Dashboard, connect the repository and create a Blueprint from render.yaml. Keep the web service and database in Frankfurt so they can use the internal connection. The Blueprint references database host, port, name, user and password without writing them into the repository.
 
@@ -82,6 +82,6 @@ Only replace the pending README URL values with observed URLs after these checks
 
 - GitHub: Umud's exact GitHub username, a new public CampusPulse repository, and permission to push code and workflow files. A fine-grained token should be limited to that repository with Contents read/write and Workflows read/write; Pages deployment itself uses the workflow's short-lived GITHUB_TOKEN permissions. Do not paste tokens into source files or README.
 - Supabase: owner access to a new project, its project reference, HTTPS URL and publishable key. The owner should run Supabase CLI login and keep the project database password and CLI credential in local credential storage.
-- Render: owner access to the workspace connected to that repository and permission to create a Blueprint, web service and PostgreSQL instance. The owner must approve the paid persistent database plan before applying the Blueprint.
+- Render: owner access to the workspace connected to that repository and permission to create a Blueprint, web service and temporary free PostgreSQL instance. The owner must replace the database before its 30-day expiry if the project needs to remain online.
 - Configuration: the Pages URL/origin, two different demo passwords for Alice and Bob, and approval of region and plan.
 - Publication: after a verified deploy, record the GitHub Pages URL and Render URL in the README. Each student still adds their own repository, shared YouTube and direct editable PPTX links for their individual Platon submission.

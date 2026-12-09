@@ -62,14 +62,14 @@ Open `http://127.0.0.1:8081`. The local demo users are `alice` and `bob`; each p
 
 ## Cloud deployment status
 
-The independent cloud configuration is prepared, but nothing has been deployed or verified online yet. Do not copy pending values as evidence.
+The GitHub Pages static site is deployed and returns HTTP 200. Its Supabase schema and Auth setup are pending, so end-to-end Supabase use is not verified. The Render API and database have not been deployed. Do not copy pending values as evidence.
 
 | Component | Verified live URL | Status |
 |---|---|---|
 | Supabase Cloud + GitHub Pages frontend | `https://vistula-team-project-72995.github.io/campuspulse-a07/` | Static frontend deployed (HTTP 200); Supabase schema and end-to-end checks pending |
-| Java REST + Render PostgreSQL demo | `<PENDING_RENDER_URL>` | Not deployed |
+| Java REST + Render PostgreSQL demo | `<PENDING_RENDER_URL>` | Not deployed; Blueprint uses temporary free PostgreSQL, which expires after 30 days |
 
-Deployment instructions, owner access needs, secret locations, and end-to-end checks are in [doc/deployment-guide.md](doc/deployment-guide.md) and [doc/deployment-smoke-tests.md](doc/deployment-smoke-tests.md). The root [render.yaml](render.yaml) creates a separate Render PostgreSQL database; the GitHub Pages workflow is [.github/workflows/campuspulse-pages.yml](.github/workflows/campuspulse-pages.yml). The Render database uses a paid persistent plan, so the owner must review and approve its current cost before applying the Blueprint.
+Deployment instructions, owner access needs, secret locations, and end-to-end checks are in [doc/deployment-guide.md](doc/deployment-guide.md) and [doc/deployment-smoke-tests.md](doc/deployment-smoke-tests.md). The root [render.yaml](render.yaml) creates a separate temporary free Render PostgreSQL database; it expires after 30 days and must be replaced with a paid persistent database before long-term use. The GitHub Pages workflow is [.github/workflows/campuspulse-pages.yml](.github/workflows/campuspulse-pages.yml).
 
 ## Submission links
 
