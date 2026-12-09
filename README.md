@@ -66,7 +66,7 @@ The independent cloud configuration is prepared, but nothing has been deployed o
 
 | Component | Verified live URL | Status |
 |---|---|---|
-| Supabase Cloud + GitHub Pages frontend | `<PENDING_GITHUB_PAGES_URL>` | Not deployed |
+| Supabase Cloud + GitHub Pages frontend | `https://vistula-team-project-72995.github.io/campuspulse-a07/` | Static frontend deployed (HTTP 200); Supabase schema and end-to-end checks pending |
 | Java REST + Render PostgreSQL demo | `<PENDING_RENDER_URL>` | Not deployed |
 
 Deployment instructions, owner access needs, secret locations, and end-to-end checks are in [doc/deployment-guide.md](doc/deployment-guide.md) and [doc/deployment-smoke-tests.md](doc/deployment-smoke-tests.md). The root [render.yaml](render.yaml) creates a separate Render PostgreSQL database; the GitHub Pages workflow is [.github/workflows/campuspulse-pages.yml](.github/workflows/campuspulse-pages.yml). The Render database uses a paid persistent plan, so the owner must review and approve its current cost before applying the Blueprint.

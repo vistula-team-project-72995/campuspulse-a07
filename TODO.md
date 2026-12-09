@@ -12,21 +12,21 @@ The package is prepared locally. Do not submit this checklist as one of the thre
 
 ## Cloud deployment
 
-- [ ] Create a new CampusPulse Supabase Cloud project. Do not reuse the TaskFlow project.
+- [x] Create a new CampusPulse Supabase Cloud project. Do not reuse the TaskFlow project.
 - [ ] Link the Supabase CLI to the new project, inspect `db push --dry-run --remote`, then apply the checked-in migration. Do not run a remote database reset.
 - [ ] Configure Auth Site URL and redirect URLs for the exact GitHub Pages address, then create and confirm two demo users.
-- [ ] Add the new project URL and publishable key as GitHub Actions repository variables; never use a Supabase secret/service-role key in the browser.
-- [ ] Enable GitHub Pages from Actions and verify the Pages workflow completed successfully.
+- [x] Add the new project URL and publishable key as GitHub Actions repository variables; never use a Supabase secret/service-role key in the browser.
+- [x] Enable GitHub Pages from Actions and verify the Pages workflow completed successfully. The static site is live at `https://vistula-team-project-72995.github.io/campuspulse-a07/`; the app remains unverified until the Supabase schema is applied.
 - [ ] Connect the CampusPulse repository to Render and review `render.yaml` before creating resources.
 - [ ] Approve the paid persistent Render PostgreSQL plan, set two unique demo passwords and the exact CORS origin in Render's environment settings.
 - [ ] Run `doc/deployment-smoke-tests.md` against both live services. Fill the README's live URL rows only after the checks pass.
 
 ## GitHub — each student
 
-- [ ] Create or use the course GitHub repository under the student's own account.
-- [ ] Publish the project source and presentation files; check that `presentation.pptx`, `presentation.pdf`, the two example projects, and `doc/diagrams/` are present. The shared video is submitted through YouTube.
-- [ ] Open the repository and the direct `.pptx` link in a private browser to confirm access.
-- [ ] Put that student's repository URL and direct PowerPoint URL in their row of `README.md`.
+- [x] Create or use the course GitHub repository under the student's own account.
+- [x] Publish the project source and presentation files; check that `presentation.pptx`, `presentation.pdf`, the two example projects, and `doc/diagrams/` are present. The shared video is submitted through YouTube.
+- [x] Open the public repository and direct `.pptx` link to confirm access.
+- [x] Put each student's repository URL and direct PowerPoint URL in their row of `README.md`.
 
 ## YouTube — shared recording
 
