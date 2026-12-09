@@ -1,0 +1,19 @@
+{
+  "capture_mode": "local browser walkthrough",
+  "screenshots": [
+    "doc/evidence/supabase-owner-created.png",
+    "doc/evidence/supabase-second-user-rsvp.png",
+    "doc/evidence/java-owner-created.png",
+    "doc/evidence/java-second-user-rsvp.png"
+  ],
+  "http_checks": [
+    {
+      "service": "supabase frontend",
+      "status": "CampusPulse | Campus events"
+    },
+    {
+      "service": "java frontend and API",
+      "status": "CampusPulse | Java REST demo"
+    }
+  ]
+}

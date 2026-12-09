@@ -1,0 +1,5 @@
+﻿Supabase local pgTAP suite
+Tests: 15
+Failures: 0
+Result: PASS
+Command: npm run db:test (from examples/campus-events-supabase)

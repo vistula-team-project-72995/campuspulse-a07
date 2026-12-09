@@ -1,0 +1,23 @@
+{
+  "duration_seconds": 7561.06,
+  "duration_minutes": 126.02,
+  "minimum_120_minutes_met": true,
+  "target_120_to_130_minutes_met": true,
+  "slide_count": 72,
+  "voice_ids": [
+    "am_adam",
+    "bm_daniel"
+  ],
+  "video_stream": {
+    "codec_name": "h264",
+    "width": 1280,
+    "height": 720,
+    "avg_frame_rate": "1733627059/72237600"
+  },
+  "audio_stream": {
+    "codec_name": "aac",
+    "sample_rate": "48000",
+    "channels": 2
+  },
+  "ffmpeg_version": "ffmpeg version 9.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers"
+}

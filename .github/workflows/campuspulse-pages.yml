@@ -1,0 +1,58 @@
+name: Deploy CampusPulse Supabase frontend
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'examples/campus-events-supabase/public/**'
+      - '.github/workflows/campuspulse-pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: campuspulse-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v6
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - name: Build public Supabase configuration
+        env:
+          CAMPUSPULSE_SUPABASE_URL: ${{ vars.CAMPUSPULSE_SUPABASE_URL }}
+          CAMPUSPULSE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.CAMPUSPULSE_SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const url = process.env.CAMPUSPULSE_SUPABASE_URL || '';
+          const key = process.env.CAMPUSPULSE_SUPABASE_PUBLISHABLE_KEY || '';
+          if (!/^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/.test(url) || !key.startsWith('sb_publishable_')) {
+            throw new Error('Set the repository Actions variables CAMPUSPULSE_SUPABASE_URL and CAMPUSPULSE_SUPABASE_PUBLISHABLE_KEY.');
+          }
+          const config = { supabaseUrl: url.replace(/\/$/, ''), publishableKey: key };
+          fs.writeFileSync(
+            'examples/campus-events-supabase/public/config.js',
+            'window.CAMPUSPULSE_CONFIG = ' + JSON.stringify(config, null, 2) + ';\n'
+          );
+          NODE
+      - name: Upload static site
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: examples/campus-events-supabase/public
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+

@@ -1,0 +1,7 @@
+target/
+data/
+.git/
+.env
+*.mv.db
+*.trace.db
+

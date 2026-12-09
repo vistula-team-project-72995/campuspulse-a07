@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+**/node_modules/
+**/target/
+**/data/
+**/*.mv.db
+**/*.trace.db
+**/supabase/.temp/
+**/supabase/.branches/
+**/public/config.js
+!**/public/config.js.example
+/narrated-presentation.mp4
+

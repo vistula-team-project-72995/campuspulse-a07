@@ -1,0 +1,5 @@
+Maven command: .\mvnw.cmd test
+Test set: edu.campusevents.EventApiTest
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 13.89 s
+Result: BUILD SUCCESS
+Verified locally on 2026-12-09 with Java 17.0.17 and Spring Boot 3.5.16.
